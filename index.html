@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Sorry, I’ve been hacked</title>
+    <style>
+        :root {
+            --bg: #efe6f7;
+            --ink: #2b1346;
+            --accent: #d6336c;
+            --muted: #5d4777;
+            color-scheme: light dark;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #1d0f31;
+                --ink: #f1e8fb;
+                --accent: #ff5c9a;
+                --muted: #b9a4d4;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: Georgia, "Times New Roman", serif;
+            display: grid;
+            place-items: center;
+            padding: 2rem 1.25rem;
+            line-height: 1.6;
+        }
+
+        main {
+            max-width: 36rem;
+            width: 100%;
+        }
+
+        h1 {
+            font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif;
+            font-size: clamp(2.6rem, 11vw, 5.2rem);
+            line-height: 0.98;
+            letter-spacing: -0.02em;
+            margin: 0 0 1.5rem;
+            position: relative;
+            text-shadow: 3px 0 var(--accent);
+            animation: glitch 4s steps(1) infinite;
+        }
+
+        @keyframes glitch {
+            0%, 90%, 100% {
+                text-shadow: 3px 0 var(--accent);
+                transform: none;
+            }
+
+            92% {
+                text-shadow: -4px 0 var(--accent), 4px 0 var(--muted);
+                transform: translateX(-2px);
+            }
+
+            94% {
+                text-shadow: 5px 0 var(--accent), -3px 0 var(--muted);
+                transform: translateX(3px);
+            }
+
+            96% {
+                text-shadow: -2px 0 var(--accent);
+                transform: none;
+            }
+        }
+
+        p {
+            font-size: 1.15rem;
+            margin: 0 0 1.1rem;
+            max-width: 34rem;
+        }
+
+        .small {
+            color: var(--muted);
+            font-size: 1rem;
+        }
+
+        .status {
+            display: inline-block;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+            font-family: "Courier New", monospace;
+            font-weight: bold;
+            padding: 0.2rem 0.7rem;
+            margin-top: 0.5rem;
+            transform: rotate(-2deg);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            h1 {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Sorry, I’ve been hacked.</h1>
+        <p>Some ass nugget with more free time than sense got into my server and encrypted all of the files in the hopes of ransoming it off, so I pulled the plug. Nothing here is mine right now, and nothing here is worth your time.</p>
+        <p>I’m rebuilding it from scratch. I was already looking at options to decommission the server and migrate content to the cloud. Looks like I'm doing it sooner rather than later. I built it, and I can rebuild it.</p>
+        <p class="small">In the meantime, please don’t click on anything weird. That’s good advice on any day of the week.</p>
+        <span class="status">STATUS: REBUILDING</span>
+    </main>
+</body>
+</html>
